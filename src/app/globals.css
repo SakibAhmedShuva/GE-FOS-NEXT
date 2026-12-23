@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-amoge-navy: #0b1f3a;
+  --color-amoge-navy-light: #153156;
+  --color-amoge-slate: #1e293b;
+  --color-amoge-emerald: #059669;
+  --color-amoge-emerald-dark: #047857;
+  --color-amoge-teal: #0d9488;
+  --color-amoge-surface: #f8fafc;
+  --color-amoge-border: #e2e8f0;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg-app: #f4f6f9;
+  --bg-card: #ffffff;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --border-subtle: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Crisp numeric alignment for BOQ tables & financial totals */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar polish for workbench panes */
+.workbench-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.workbench-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+.workbench-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.workbench-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,72 +1,55 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
+# Dependencies
 /node_modules
 /.pnp
 .pnp.js
 
-# testing
-/coverage
-
-# next.js
+# Next.js build output
 /.next/
 /out/
-
-# production
 /build
 
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# local env files
-.env*.local
-
-# environment files - never commit secrets
+# Environment & secrets (keep .env.example template)
 .env
 .env.*
 !.env.example
 
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
-# contentlayer
-.contentlayer
-
-
-assets
-authorization
-clients.csv
-local_items.xlsx
-Price List 2017-Rev-Edited -All Item 2018.xlsx
-__pycache__
-data_storage
-test
-*copy*
-*.xlsx
-*.zip
-*.rar
-*.pdf
-*.csv
-
-# SQLite database files (contains all user hashes and data)
+# Databases & local storage
 *.db
 *.sqlite
 *.sqlite3
 *-journal
-
-# User uploads, legacy assets, and signatures
 /storage/
+/uploads/
 
-# Migration data dumps (contains JSON extracts of all legacy projects and users)
-/docs/migration/*.json
+# Sensitive local runtime assets & templates (keep /public/assets/ logos!)
+/assets/
+/authorization/
+/legacy_data/
+/price-lists/
+*.pdf
+*.xlsx
+*.xls
+*.csv
+*.docx
+*.doc
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Archives & zip-maker state
+*.zip
+*.rar
+*.7z
+.last_*_zip.txt
+*_zip_error.log
+
+# Logs & OS junk
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+next-env.d.ts

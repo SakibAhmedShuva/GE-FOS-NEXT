@@ -1,15 +1,21 @@
 services:
   postgres:
-    image: postgres:16-alpine
+    image: pgvector/pgvector:pg16
+    container_name: amoge-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: financial_offer_system
-      POSTGRES_USER: fos_user
-      POSTGRES_PASSWORD: fos_password
+      POSTGRES_USER: ${POSTGRES_USER:-amoge}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-amoge_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-amoge_ops}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
-      - fos_postgres_data:/var/lib/postgresql/data
+      - amoge_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-amoge} -d ${POSTGRES_DB:-amoge_ops}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
 volumes:
-  fos_postgres_data:
+  amoge_pgdata:
